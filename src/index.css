@@ -28,7 +28,8 @@
   }
   * { @apply border-border; }
   html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
-  body { @apply bg-background text-foreground font-sans antialiased; text-rendering: optimizeLegibility; }
+  body { @apply bg-background text-foreground font-sans antialiased; text-rendering: optimizeLegibility; overflow-x: clip; }
+  img, svg { max-width: 100%; }
   ::selection { background: hsl(var(--primary)); color: #fff; }
   :focus-visible { outline: 2px solid hsl(var(--primary)); outline-offset: 2px; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

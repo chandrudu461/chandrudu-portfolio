@@ -49,7 +49,7 @@ export default function Navigation() {
           onClick={() => setIsOpen((v) => !v)}
           aria-expanded={isOpen}
           aria-label={isOpen ? "Close menu" : "Open menu"}
-          className="rounded-md p-2 text-foreground md:hidden"
+          className="-mr-2 grid h-11 w-11 place-items-center rounded-md text-foreground md:hidden"
         >
           {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
         </button>

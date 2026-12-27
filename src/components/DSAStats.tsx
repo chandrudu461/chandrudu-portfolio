@@ -31,7 +31,7 @@ export default function DSAStats() {
             href={s.link}
             target="_blank"
             rel="noopener noreferrer"
-            className="group rounded-xl border border-border bg-card p-6 transition-colors hover:border-primary"
+            className="group min-w-0 rounded-xl border border-border bg-card p-5 sm:p-6 transition-colors hover:border-primary"
           >
             <span className="flex items-center justify-between">
               <span className="text-lg font-bold tracking-tight text-foreground">{s.platform}</span>

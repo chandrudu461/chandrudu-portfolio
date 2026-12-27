@@ -3,7 +3,7 @@ import Section from "@/components/Section";
 export default function About() {
   return (
     <Section id="about" label="About" title="Production systems, end to end">
-      <div className="max-w-3xl space-y-5 text-lg leading-relaxed text-foreground/85">
+      <div className="max-w-3xl space-y-5 text-base leading-relaxed sm:text-lg text-foreground/85">
         <p>
           I am a <strong className="font-semibold text-foreground">Full Stack Developer at Edwisely</strong> in
           Hyderabad, building production systems since December 2023 for a platform serving

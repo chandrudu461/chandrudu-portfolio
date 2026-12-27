@@ -46,7 +46,7 @@ export default function Projects() {
     >
       <div className="grid gap-6 md:grid-cols-2">
         {projects.map((p) => (
-          <article key={p.title} className="rounded-xl border border-border bg-card p-6">
+          <article key={p.title} className="min-w-0 rounded-xl border border-border bg-card p-5 sm:p-6">
             <h3 className="text-xl font-bold tracking-tight text-foreground">{p.title}</h3>
             <p className="mt-1 text-sm font-medium text-primary">{p.subtitle}</p>
             <p className="mt-1 text-xs font-medium uppercase tracking-wide text-muted-foreground">{p.context}</p>

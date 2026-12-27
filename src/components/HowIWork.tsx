@@ -24,7 +24,7 @@ export default function HowIWork() {
     <Section id="how-i-work" label="How I work" title="What working with me looks like">
       <div className="grid gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
         {items.map((item) => (
-          <div key={item.title} className="bg-card p-6">
+          <div key={item.title} className="min-w-0 bg-card p-5 sm:p-6">
             <h3 className="font-bold tracking-tight text-foreground">{item.title}</h3>
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.text}</p>
           </div>

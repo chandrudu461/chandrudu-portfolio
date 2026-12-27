@@ -38,16 +38,16 @@ export default function Contact() {
       title="Get in touch"
       intro="Open to discussing engineering roles, systems design, and interesting product problems. Email is the fastest way to reach me."
     >
-      <div className="grid gap-10 lg:grid-cols-2 lg:gap-14">
+      <div className="grid gap-8 lg:grid-cols-2 lg:gap-14">
         <div>
           <ul className="divide-y divide-border border-y border-border">
             {contactInfo.map((info) => (
               <li key={info.label} className="flex items-center gap-4 py-4">
                 <info.icon className="h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
-                <div>
+                <div className="min-w-0">
                   <p className="text-sm text-muted-foreground">{info.label}</p>
                   {info.href ? (
-                    <a href={info.href} className="font-semibold text-foreground hover:text-primary">
+                    <a href={info.href} className="break-all font-semibold text-foreground hover:text-primary">
                       {info.value}
                     </a>
                   ) : (
@@ -65,7 +65,7 @@ export default function Contact() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={s.label}
-                className="rounded-md border border-border bg-card p-2.5 text-muted-foreground transition-colors hover:border-primary hover:text-primary"
+                className="grid h-11 w-11 place-items-center rounded-md border border-border bg-card text-muted-foreground transition-colors hover:border-primary hover:text-primary"
               >
                 <s.icon className="h-5 w-5" aria-hidden="true" />
               </a>
@@ -75,7 +75,7 @@ export default function Contact() {
 
         <form
           onSubmit={handleSubmit}
-          className="space-y-5 rounded-xl border border-border bg-card p-6"
+          className="min-w-0 space-y-5 rounded-xl border border-border bg-card p-5 sm:p-6"
         >
           <div>
             <label htmlFor="name" className="mb-2 block text-sm font-medium text-foreground">

@@ -83,7 +83,7 @@ export default function Experience() {
         {roles.map((r) => (
           <article
             key={r.company}
-            className="grid gap-4 border-t border-border py-8 first:border-t-0 first:pt-0 md:grid-cols-[220px_1fr] md:gap-10"
+            className="grid gap-3 border-t border-border py-7 sm:py-8 first:border-t-0 first:pt-0 md:grid-cols-[220px_1fr] md:gap-10"
           >
             <div>
               <p className="text-sm font-medium text-muted-foreground">{r.period}</p>
@@ -93,7 +93,7 @@ export default function Experience() {
               <h3 className="text-xl font-bold tracking-tight text-foreground">{r.role}</h3>
               <ul className="mt-4 space-y-3">
                 {r.bullets.map((b, i) => (
-                  <li key={i} className="flex gap-3 leading-relaxed text-foreground/85 [&_strong]:font-semibold [&_strong]:text-foreground">
+                  <li key={i} className="flex min-w-0 gap-3 leading-relaxed [overflow-wrap:anywhere] text-foreground/85 [&_strong]:font-semibold [&_strong]:text-foreground">
                     <span className="mt-[0.65rem] h-1.5 w-1.5 shrink-0 rounded-full bg-primary" aria-hidden="true" />
                     <span>{b}</span>
                   </li>
