@@ -86,19 +86,7 @@ export default {
   			'accordion-up': 'accordion-up 0.2s ease-out'
   		},
   		fontFamily: {
-  			sans: [
-  				'Inter',
-  				'ui-sans-serif',
-  				'system-ui',
-  				'-apple-system',
-  				'BlinkMacSystemFont',
-  				'Segoe UI',
-  				'Roboto',
-  				'Helvetica Neue',
-  				'Arial',
-  				'Noto Sans',
-  				'sans-serif'
-  			],
+  			sans: ['-apple-system','BlinkMacSystemFont','SF Pro Text','Inter','Helvetica Neue','Arial','sans-serif'],
   			serif: [
   				'Lora',
   				'ui-serif',

@@ -79,18 +79,18 @@ const roles: Role[] = [
 export default function Experience() {
   return (
     <Section id="experience" label="Experience" title="Where I have worked">
-      <div className="space-y-0">
+      <div className="space-y-6">
         {roles.map((r) => (
           <article
             key={r.company}
-            className="grid gap-3 border-t border-border py-7 sm:py-8 first:border-t-0 first:pt-0 md:grid-cols-[220px_1fr] md:gap-10"
+            className="grid gap-3 rounded-[18px] bg-[#f5f5f7] p-6 sm:p-8 md:grid-cols-[220px_1fr] md:gap-10"
           >
             <div>
               <p className="text-sm font-medium text-muted-foreground">{r.period}</p>
               <p className="mt-1 text-sm font-semibold text-primary">{r.company}</p>
             </div>
             <div>
-              <h3 className="text-xl font-bold tracking-tight text-foreground">{r.role}</h3>
+              <h3 className="text-xl font-semibold tracking-[-0.01em] text-foreground">{r.role}</h3>
               <ul className="mt-4 space-y-3">
                 {r.bullets.map((b, i) => (
                   <li key={i} className="flex min-w-0 gap-3 leading-relaxed [overflow-wrap:anywhere] text-foreground/85 [&_strong]:font-semibold [&_strong]:text-foreground">

@@ -37,10 +37,11 @@ export default function Contact() {
       label="Contact"
       title="Get in touch"
       intro="Open to discussing engineering roles, systems design, and interesting product problems. Email is the fastest way to reach me."
+      tone="grey"
     >
       <div className="grid gap-8 lg:grid-cols-2 lg:gap-14">
         <div>
-          <ul className="divide-y divide-border border-y border-border">
+          <ul className="divide-y divide-black/[0.08] rounded-[18px] bg-white px-6 py-2 shadow-[0_4px_24px_rgba(0,0,0,0.04)]">
             {contactInfo.map((info) => (
               <li key={info.label} className="flex items-center gap-4 py-4">
                 <info.icon className="h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
@@ -65,7 +66,7 @@ export default function Contact() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={s.label}
-                className="grid h-11 w-11 place-items-center rounded-md border border-border bg-card text-muted-foreground transition-colors hover:border-primary hover:text-primary"
+                className="grid h-11 w-11 place-items-center rounded-full bg-white text-muted-foreground shadow-[0_2px_10px_rgba(0,0,0,0.05)] transition-colors hover:text-primary"
               >
                 <s.icon className="h-5 w-5" aria-hidden="true" />
               </a>
@@ -75,7 +76,7 @@ export default function Contact() {
 
         <form
           onSubmit={handleSubmit}
-          className="min-w-0 space-y-5 rounded-xl border border-border bg-card p-5 sm:p-6"
+          className="min-w-0 space-y-5 rounded-[18px] bg-white p-6 shadow-[0_4px_24px_rgba(0,0,0,0.04)] sm:p-8"
         >
           <div>
             <label htmlFor="name" className="mb-2 block text-sm font-medium text-foreground">
@@ -89,6 +90,7 @@ export default function Contact() {
               onChange={(e) => setFormData({ ...formData, name: e.target.value })}
               placeholder="Your name"
               required
+              className="h-11 rounded-xl border-transparent bg-[#f5f5f7] px-4 text-base md:h-11 md:text-base"
             />
           </div>
           <div>
@@ -103,6 +105,7 @@ export default function Contact() {
               onChange={(e) => setFormData({ ...formData, email: e.target.value })}
               placeholder="you@example.com"
               required
+              className="h-11 rounded-xl border-transparent bg-[#f5f5f7] px-4 text-base md:h-11 md:text-base"
             />
           </div>
           <div>
@@ -116,10 +119,10 @@ export default function Contact() {
               placeholder="Your message"
               required
               rows={6}
-              className="resize-none"
+              className="resize-none rounded-xl border-transparent bg-[#f5f5f7] px-4 py-3 text-base md:text-base"
             />
           </div>
-          <Button type="submit" size="lg" className="w-full">
+          <Button type="submit" size="lg" className="h-11 w-full rounded-full text-[15px] font-medium">
             <Send className="mr-2 h-4 w-4" aria-hidden="true" />
             Send Message
           </Button>

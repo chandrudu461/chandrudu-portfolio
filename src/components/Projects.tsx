@@ -44,16 +44,16 @@ export default function Projects() {
       title="Earlier work"
       intro="Selected projects from hackathons, internships and my final year. My production work at Edwisely is covered in the experience and selected systems sections above."
     >
-      <div className="grid gap-6 md:grid-cols-2">
+      <div className="grid gap-4 md:grid-cols-2">
         {projects.map((p) => (
-          <article key={p.title} className="min-w-0 rounded-xl border border-border bg-card p-5 sm:p-6">
-            <h3 className="text-xl font-bold tracking-tight text-foreground">{p.title}</h3>
+          <article key={p.title} className="min-w-0 rounded-[18px] bg-[#f5f5f7] p-6 sm:p-7">
+            <h3 className="text-xl font-semibold tracking-[-0.01em] text-foreground">{p.title}</h3>
             <p className="mt-1 text-sm font-medium text-primary">{p.subtitle}</p>
             <p className="mt-1 text-xs font-medium uppercase tracking-wide text-muted-foreground">{p.context}</p>
             <p className="mt-4 leading-relaxed text-foreground/85">{p.description}</p>
             <ul className="mt-5 flex flex-wrap gap-2">
               {p.technologies.map((t) => (
-                <li key={t} className="rounded-full border border-border px-2.5 py-1 text-xs text-muted-foreground">
+                <li key={t} className="rounded-full bg-white px-3 py-1 text-xs text-muted-foreground">
                   {t}
                 </li>
               ))}

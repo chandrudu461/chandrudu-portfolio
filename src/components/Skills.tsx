@@ -17,14 +17,16 @@ export default function Skills() {
       label="Technical skills"
       title="The stack I build with"
       intro="Grouped by area. Everything here is used in production, except the last row, which I am learning now."
+      tone="grey"
+      align="center"
     >
-      <div className="divide-y divide-border border-y border-border">
+      <div className="divide-y divide-black/[0.08] rounded-[18px] bg-white px-6 py-2 shadow-[0_4px_24px_rgba(0,0,0,0.04)] sm:px-8">
         {groups.map((g) => (
           <div key={g.title} className="grid gap-3 py-5 sm:grid-cols-[200px_1fr] sm:gap-8">
             <h3 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">{g.title}</h3>
             <ul className="flex flex-wrap gap-2">
               {g.skills.map((s) => (
-                <li key={s} className="rounded-full border border-border bg-card px-3 py-1 text-sm text-foreground">
+                <li key={s} className="rounded-full bg-[#f5f5f7] px-3.5 py-1.5 text-sm text-foreground">
                   {s}
                 </li>
               ))}

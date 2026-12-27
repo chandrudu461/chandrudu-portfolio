@@ -1,10 +1,10 @@
 import Section from "@/components/Section";
 
-const INK = "#111111";
-const MUTED = "#525252";
-const LINE = "#d4d4d4";
+const INK = "#1d1d1f";
+const MUTED = "#6e6e73";
+const LINE = "#d2d2d7";
 const ACCENT = "#14532d";
-const ACCENT_BG = "#eef4f0";
+const ACCENT_BG = "#e8f2e9";
 
 function Defs({ id }: { id: string }) {
   return (
@@ -34,8 +34,8 @@ function Box({
 }) {
   return (
     <g>
-      <rect x={x} y={y} width={w} height={h} rx={8}
-        fill={accent ? ACCENT_BG : "#ffffff"}
+      <rect x={x} y={y} width={w} height={h} rx={12}
+        fill={accent ? ACCENT_BG : "#f5f5f7"}
         stroke={accent ? ACCENT : LINE} strokeWidth={accent ? 1.6 : 1.2} />
       <text x={x + w / 2} y={sub ? y + h / 2 - 4 : y + h / 2 + 5} textAnchor="middle"
         fontSize={titleSize} fontWeight={600} fill={INK}>{title}</text>
@@ -104,7 +104,7 @@ function MobileBox({
 function DataRow({ y, title, sub }: { y: number; title: string; sub: string }) {
   return (
     <g>
-      <rect x={36} y={y} width={268} height={46} rx={8} fill="#ffffff" stroke={LINE} strokeWidth={1.2} />
+      <rect x={36} y={y} width={268} height={46} rx={12} fill="#f5f5f7" stroke={LINE} strokeWidth={1.2} />
       <text x={52} y={y + 20} fontSize={14} fontWeight={600} fill={INK}>{title}</text>
       <text x={52} y={y + 37} fontSize={11.5} fill={MUTED}>{sub}</text>
     </g>
@@ -123,7 +123,7 @@ function ConcurrencyMobile() {
       <Arrow x1={170} y1={142} x2={170} y2={164} marker={m} />
       <MobileBox y={168} title="Flask / FastAPI API" accent />
       <Arrow x1={170} y1={224} x2={170} y2={246} marker={m} />
-      <rect x={20} y={250} width={300} height={224} rx={10} fill="#fafafa" stroke={LINE} strokeWidth={1.2} />
+      <rect x={20} y={250} width={300} height={224} rx={14} fill="#fbfbfd" stroke={LINE} strokeWidth={1.2} />
       <text x={36} y={276} fontSize={12} fontWeight={600} letterSpacing={1.5} fill={MUTED}>DATA LAYER</text>
       <DataRow y={288} title="Redis" sub="Cache and state updates" />
       <DataRow y={344} title="Firebase" sub="Fast reads and writes" />
@@ -185,11 +185,12 @@ export default function SelectedSystems() {
       label="Selected systems"
       title="Systems I have designed and built"
       intro="Two production systems from my time at Edwisely, shown the way I would whiteboard them in a design review."
+      tone="grey"
     >
       <div className="grid gap-6">
         {systems.map((s) => (
-          <article key={s.title} className="min-w-0 rounded-xl border border-border bg-card p-5 sm:p-8">
-            <h3 className="text-lg font-bold tracking-tight text-foreground sm:text-xl">{s.title}</h3>
+          <article key={s.title} className="min-w-0 rounded-[18px] bg-white p-5 shadow-[0_4px_24px_rgba(0,0,0,0.04)] sm:p-8">
+            <h3 className="text-lg font-semibold tracking-[-0.01em] text-foreground sm:text-xl">{s.title}</h3>
             <div className="mt-6 grid items-center gap-6 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-10">
               <div className="min-w-0">
                 <div className="hidden md:block">{s.wide}</div>

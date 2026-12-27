@@ -5,30 +5,30 @@
 
 @layer base {
   :root {
-    --background: 0 0% 98%;
-    --foreground: 0 0% 7%;
+    --background: 240 20% 99%;
+    --foreground: 240 3% 12%;
     --card: 0 0% 100%;
-    --card-foreground: 0 0% 7%;
+    --card-foreground: 240 3% 12%;
     --popover: 0 0% 100%;
     --popover-foreground: 0 0% 7%;
     --primary: 146 63% 20%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 0 0% 94%;
-    --secondary-foreground: 0 0% 7%;
-    --muted: 0 0% 94%;
-    --muted-foreground: 0 0% 32%;
+    --secondary: 240 11% 96%;
+    --secondary-foreground: 240 3% 12%;
+    --muted: 240 11% 96%;
+    --muted-foreground: 240 2% 44%;
     --accent: 140 25% 94%;
     --accent-foreground: 146 63% 20%;
     --destructive: 0 72% 45%;
     --destructive-foreground: 0 0% 100%;
-    --border: 0 0% 90%;
-    --input: 0 0% 82%;
+    --border: 240 6% 90%;
+    --input: 240 6% 84%;
     --ring: 146 63% 20%;
-    --radius: 0.5rem;
+    --radius: 1.125rem;
   }
   * { @apply border-border; }
-  html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
-  body { @apply bg-background text-foreground font-sans antialiased; text-rendering: optimizeLegibility; overflow-x: clip; }
+  html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+  body { @apply bg-background text-foreground font-sans antialiased; font-size: 17px; line-height: 1.5; letter-spacing: -0.01em; text-rendering: optimizeLegibility; overflow-x: clip; }
   img, svg { max-width: 100%; }
   ::selection { background: hsl(var(--primary)); color: #fff; }
   :focus-visible { outline: 2px solid hsl(var(--primary)); outline-offset: 2px; }
