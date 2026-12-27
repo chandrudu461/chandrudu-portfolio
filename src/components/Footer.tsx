@@ -1,4 +1,4 @@
-import { Github, Linkedin, Code, Heart } from "lucide-react";
+import { Github, Linkedin, Code } from "lucide-react";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -8,14 +8,12 @@ export default function Footer() {
       <div className="container mx-auto max-w-6xl">
         <div className="flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-muted-foreground text-sm text-center md:text-left">
-            © {currentYear} Chandrudu Bugude. Built with{" "}
-            <Heart className="inline h-4 w-4 text-destructive fill-destructive" />{" "}
-            using React & Tailwind CSS
+            © {currentYear} Chandrudu Bugude. Full Stack Software Engineer, Hyderabad, India.
           </p>
 
           <div className="flex gap-4">
             <a
-              href="https://github.com/chandrudu"
+              href="https://github.com/chandrudu461"
               target="_blank"
               rel="noopener noreferrer"
               className="text-muted-foreground hover:text-secondary transition-colors"
@@ -33,7 +31,7 @@ export default function Footer() {
               <Linkedin className="h-5 w-5" />
             </a>
             <a
-              href="https://leetcode.com/Chandrudu"
+              href="https://leetcode.com/u/chandrudu/"
               target="_blank"
               rel="noopener noreferrer"
               className="text-muted-foreground hover:text-accent transition-colors"

@@ -3,6 +3,13 @@ import { useInView } from "framer-motion";
 import { useRef } from "react";
 import { Card } from "@/components/ui/card";
 
+const highlights = [
+  { value: "3 years", label: "Production experience" },
+  { value: "70,000 to 80,000", label: "Platform users" },
+  { value: "2,000 to 3,000", label: "Simultaneous users handled" },
+  { value: "97% faster", label: "Legacy API rewrite" },
+];
+
 export default function About() {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, amount: 0.3 });
@@ -21,55 +28,31 @@ export default function About() {
               About Me
             </span>
           </h2>
-          <div className="w-20 h-1 bg-gradient-to-r from-primary to-secondary mx-auto mb-8" />
-          
-          {/* AI Badge */}
-          <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="flex justify-center mb-8"
-          >
-            <div className="px-6 py-3 bg-gradient-to-r from-primary/20 via-accent/20 to-secondary/20 border border-primary/50 rounded-full backdrop-blur-sm shadow-[0_0_30px_rgba(0,217,255,0.3)] animate-pulse-slow">
-              <p className="text-sm md:text-base text-foreground text-center">
-                ✨ <span className="font-semibold text-primary">This entire portfolio</span>, including animations and layout, was created fully using AI. I did not write a single line of code.
-              </p>
-            </div>
-          </motion.div>
+          <div className="w-20 h-1 bg-gradient-to-r from-primary to-secondary mx-auto mb-12" />
 
           <Card className="p-8 bg-card/50 backdrop-blur-sm border-primary/20 shadow-[0_0_30px_rgba(0,217,255,0.1)]">
             <div className="space-y-6 text-lg text-foreground/90">
-              {/* Extended Intro Paragraph */}
               <motion.p
-                initial={{ opacity: 0, y: 20 }}
-                animate={isInView ? { opacity: 1, y: 0 } : {}}
+                initial={{ opacity: 0, x: -20 }}
+                animate={isInView ? { opacity: 1, x: 0 } : {}}
                 transition={{ duration: 0.6, delay: 0.3 }}
-                className="text-xl font-medium leading-relaxed border-l-4 border-primary pl-6 py-2 bg-primary/5 rounded-r-lg"
               >
-                As a tech-savvy designer and engineer, I believe a portfolio is more than a showcase — it is a gateway to opportunities. 
-                It reflects creative thinking, technical expertise, and problem-solving ability. This portfolio is crafted to demonstrate 
-                my journey, skills, and passion for building impactful digital experiences.
+                I am a <span className="text-primary font-semibold">Full Stack Developer at Edwisely</span> in
+                Hyderabad, building production systems since December 2023 for a platform serving
+                70,000 to 80,000 users. My core stack is Python with Flask and FastAPI, React,
+                MySQL, Redis, Firebase, Docker and AWS.
               </motion.p>
 
               <motion.p
                 initial={{ opacity: 0, x: -20 }}
                 animate={isInView ? { opacity: 1, x: 0 } : {}}
-                transition={{ duration: 0.6, delay: 0.5 }}
+                transition={{ duration: 0.6, delay: 0.45 }}
               >
-                I'm a passionate <span className="text-primary font-semibold">Full-Stack Developer</span> and{" "}
-                <span className="text-secondary font-semibold">Backend Engineer</span> with a strong foundation in 
-                Data Structures and Algorithms. My journey in software development has been marked by continuous 
-                learning and a drive to solve complex problems.
-              </motion.p>
-
-              <motion.p
-                initial={{ opacity: 0, x: -20 }}
-                animate={isInView ? { opacity: 1, x: 0 } : {}}
-                transition={{ duration: 0.6, delay: 0.6 }}
-              >
-                As the winner of the <span className="text-accent font-semibold">Smart India Hackathon 2022</span>, 
-                I led my team in developing a comprehensive Project Tracking System for higher educational institutions. 
-                This experience honed my skills in Android development, backend architecture, and team leadership.
+                The work I enjoy most sits at the hard end of product engineering. I designed a
+                high-concurrency system that handles <span className="text-secondary font-semibold">2,000 to 3,000
+                simultaneous users</span> at peak load, built the back-end for a chat-based assessment
+                system powered by <span className="text-secondary font-semibold">OpenAI LLMs</span>, and rewrote legacy
+                APIs that took 2 to 3 minutes so they now respond in 4 to 5 seconds.
               </motion.p>
 
               <motion.p
@@ -77,21 +60,26 @@ export default function About() {
                 animate={isInView ? { opacity: 1, x: 0 } : {}}
                 transition={{ duration: 0.6, delay: 0.6 }}
               >
-                My expertise spans across <span className="text-primary font-semibold">C, C++, Java, Python, and JavaScript</span>, 
-                with hands-on experience in modern frameworks like React.js and Android Studio. I've solved over{" "}
-                <span className="text-secondary font-semibold">500+ problems on LeetCode</span> with a rating of 1479, 
-                demonstrating my commitment to algorithmic problem-solving.
+                I lead modules end to end, mentor junior developers, and care about systems that
+                stay fast and reliable as they scale. Earlier, I was the main Android developer
+                on the team that won <span className="text-accent font-semibold">Smart India Hackathon 2022</span> at
+                the national level, and I have solved 500+ problems on LeetCode.
               </motion.p>
+            </div>
 
-              <motion.p
-                initial={{ opacity: 0, x: -20 }}
-                animate={isInView ? { opacity: 1, x: 0 } : {}}
-                transition={{ duration: 0.6, delay: 0.7 }}
-              >
-                Currently working as a <span className="text-accent font-semibold">Full Stack Developer at Edwisely</span> and 
-                serving as a DSA Technical Assistant at Suntek Corp, I combine practical industry experience with a strong 
-                theoretical foundation. I'm always excited to tackle new challenges and contribute to innovative projects.
-              </motion.p>
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-10">
+              {highlights.map((item, index) => (
+                <motion.div
+                  key={item.label}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={isInView ? { opacity: 1, y: 0 } : {}}
+                  transition={{ duration: 0.5, delay: 0.7 + index * 0.1 }}
+                  className="p-4 text-center rounded-lg bg-muted/10 border border-primary/20"
+                >
+                  <p className="text-2xl font-bold text-primary mb-1">{item.value}</p>
+                  <p className="text-sm text-muted-foreground">{item.label}</p>
+                </motion.div>
+              ))}
             </div>
           </Card>
         </motion.div>

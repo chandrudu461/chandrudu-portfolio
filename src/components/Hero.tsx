@@ -3,9 +3,7 @@ import { Canvas } from "@react-three/fiber";
 import { OrbitControls, Sphere, MeshDistortMaterial } from "@react-three/drei";
 import { Button } from "@/components/ui/button";
 import { Download, Github, Linkedin, Code } from "lucide-react";
-import { useState } from "react";
 import avatar from "@/assets/avatar.jpg";
-import avatarAnime from "@/assets/avatar-anime.jpg";
 
 const AnimatedSphere = () => {
   return (
@@ -22,7 +20,6 @@ const AnimatedSphere = () => {
 };
 
 export default function Hero() {
-  const [useAnimeAvatar, setUseAnimeAvatar] = useState(false);
 
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
@@ -57,8 +54,7 @@ export default function Hero() {
               >
                 <div className="w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden border-4 border-primary shadow-[0_0_50px_rgba(0,217,255,0.5)] group-hover:shadow-[0_0_80px_rgba(0,217,255,0.8)] transition-all duration-300">
                   <motion.img
-                    key={useAnimeAvatar ? "anime" : "real"}
-                    src={useAnimeAvatar ? avatarAnime : avatar}
+                    src={avatar}
                     alt="Chandrudu Bugude"
                     className="w-full h-full object-cover"
                     initial={{ opacity: 0, scale: 0.8 }}
@@ -71,14 +67,6 @@ export default function Hero() {
                 <div className="absolute inset-0 rounded-full border-2 border-secondary/30 animate-pulse" />
               </motion.div>
               
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => setUseAnimeAvatar(!useAnimeAvatar)}
-                className="absolute bottom-4 right-4 bg-card/80 backdrop-blur-sm hover:bg-card border-primary hover:shadow-[0_0_20px_rgba(0,217,255,0.5)] transition-all duration-300"
-              >
-                {useAnimeAvatar ? "🎨 Anime" : "📷 Real"}
-              </Button>
             </div>
           </motion.div>
 
@@ -106,7 +94,7 @@ export default function Hero() {
               transition={{ duration: 0.6, delay: 0.6 }}
               className="text-xl md:text-2xl text-muted-foreground mb-6 font-mono"
             >
-              Backend & Full-Stack Engineer | DSA Enthusiast | SIH Winner
+              Full Stack Software Engineer | Python, React and LLM Applications
             </motion.p>
 
             <motion.p
@@ -115,8 +103,9 @@ export default function Hero() {
               transition={{ duration: 0.6, delay: 0.8 }}
               className="text-base md:text-lg text-foreground/80 mb-8 max-w-2xl"
             >
-              Passionate developer with expertise in building scalable backend systems, solving complex DSA problems, 
-              and creating impactful full-stack applications. Winner of Smart India Hackathon 2022.
+              Full Stack Developer at Edwisely with 3 years building production systems for a platform
+              serving 70,000 to 80,000 users. Based in Hyderabad, India. National winner of
+              Smart India Hackathon 2022.
             </motion.p>
 
             <motion.div
@@ -154,7 +143,7 @@ export default function Hero() {
                 className="border-secondary text-secondary hover:bg-secondary hover:text-secondary-foreground"
                 asChild
               >
-                <a href="https://github.com/chandrudu" target="_blank" rel="noopener noreferrer">
+                <a href="https://github.com/chandrudu461" target="_blank" rel="noopener noreferrer">
                   <Github className="mr-2 h-5 w-5" />
                   GitHub
                 </a>
@@ -166,7 +155,7 @@ export default function Hero() {
                 className="border-accent text-accent hover:bg-accent hover:text-accent-foreground"
                 asChild
               >
-                <a href="https://leetcode.com/Chandrudu" target="_blank" rel="noopener noreferrer">
+                <a href="https://leetcode.com/u/chandrudu/" target="_blank" rel="noopener noreferrer">
                   <Code className="mr-2 h-5 w-5" />
                   LeetCode
                 </a>

@@ -45,7 +45,7 @@ export default function Contact() {
     {
       icon: MapPin,
       label: "Location",
-      value: "India",
+      value: "Hyderabad, India",
       color: "accent",
     },
   ];
@@ -60,13 +60,13 @@ export default function Contact() {
     {
       icon: Github,
       label: "GitHub",
-      href: "https://github.com/chandrudu",
+      href: "https://github.com/chandrudu461",
       color: "secondary",
     },
     {
       icon: Code,
       label: "LeetCode",
-      href: "https://leetcode.com/Chandrudu",
+      href: "https://leetcode.com/u/chandrudu/",
       color: "accent",
     },
   ];

@@ -25,21 +25,21 @@ function AnimatedCounter({ value, isInView, delay, suffix = "" }: { value: numbe
 const stats = [
   {
     platform: "LeetCode",
-    username: "Chandrudu",
+    username: "chandrudu",
     rating: "1479",
     problems: "500+",
     icon: Code2,
     color: "primary",
-    link: "https://leetcode.com/Chandrudu",
+    link: "https://leetcode.com/u/chandrudu/",
   },
   {
     platform: "GeeksforGeeks",
-    username: "Chandrut92n",
+    username: "chandrut92n",
     codingScore: "651",
     problems: "200+",
     icon: Target,
     color: "secondary",
-    link: "https://auth.geeksforgeeks.org/user/Chandrut92n",
+    link: "https://www.geeksforgeeks.org/profile/chandrut92n",
   },
 ];
 
@@ -48,7 +48,7 @@ export default function DSAStats() {
   const isInView = useInView(ref, { once: true, amount: 0.3 });
 
   return (
-    <section id="dsa-stats" className="py-20 px-4 bg-card/20">
+    <section id="dsa-stats" className="py-14 px-4 bg-card/20">
       <div className="container mx-auto max-w-6xl">
         <motion.div
           ref={ref}
@@ -58,7 +58,7 @@ export default function DSAStats() {
         >
           <h2 className="text-4xl md:text-5xl font-bold text-center mb-4">
             <span className="bg-gradient-to-r from-secondary via-accent to-primary bg-clip-text text-transparent">
-              DSA & Competitive Programming
+              DSA Practice
             </span>
           </h2>
           <div className="w-20 h-1 bg-gradient-to-r from-secondary via-accent to-primary mx-auto mb-12" />
@@ -78,7 +78,7 @@ export default function DSAStats() {
                   whileHover={{ scale: 1.05, y: -5 }}
                   className="block"
                 >
-                  <Card className={`p-8 bg-card/50 backdrop-blur-sm border-${stat.color}/30 hover:border-${stat.color} transition-all duration-300 hover:shadow-[0_0_40px_rgba(0,217,255,0.4)] relative overflow-hidden group`}>
+                  <Card className={`p-6 bg-card/50 backdrop-blur-sm border-${stat.color}/30 hover:border-${stat.color} transition-all duration-300 hover:shadow-[0_0_40px_rgba(0,217,255,0.4)] relative overflow-hidden group`}>
                     {/* Background gradient */}
                     <div className={`absolute inset-0 bg-gradient-to-br from-${stat.color}/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300`} />
 
@@ -127,38 +127,6 @@ export default function DSAStats() {
             })}
           </div>
 
-          {/* Additional Stats */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.5 }}
-            className="mt-12 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto"
-          >
-            <Card className="p-4 text-center bg-card/30 backdrop-blur-sm border-primary/20 hover:border-primary transition-all duration-300 hover:shadow-[0_0_20px_rgba(0,217,255,0.3)]">
-              <p className="text-3xl font-bold text-primary mb-1">
-                <AnimatedCounter value={700} isInView={isInView} delay={0.8} suffix="+" />
-              </p>
-              <p className="text-sm text-muted-foreground">Total Problems</p>
-            </Card>
-            <Card className="p-4 text-center bg-card/30 backdrop-blur-sm border-secondary/20 hover:border-secondary transition-all duration-300 hover:shadow-[0_0_20px_rgba(0,217,255,0.3)]">
-              <p className="text-3xl font-bold text-secondary mb-1">
-                <AnimatedCounter value={1479} isInView={isInView} delay={0.9} />
-              </p>
-              <p className="text-sm text-muted-foreground">Peak Rating</p>
-            </Card>
-            <Card className="p-4 text-center bg-card/30 backdrop-blur-sm border-accent/20 hover:border-accent transition-all duration-300 hover:shadow-[0_0_20px_rgba(0,217,255,0.3)]">
-              <p className="text-3xl font-bold text-accent mb-1">
-                <AnimatedCounter value={165} isInView={isInView} delay={1.0} />
-              </p>
-              <p className="text-sm text-muted-foreground">Best Contest Rank</p>
-            </Card>
-            <Card className="p-4 text-center bg-card/30 backdrop-blur-sm border-primary/20 hover:border-primary transition-all duration-300 hover:shadow-[0_0_20px_rgba(0,217,255,0.3)]">
-              <p className="text-3xl font-bold text-primary mb-1">
-                <AnimatedCounter value={419} isInView={isInView} delay={1.1} />
-              </p>
-              <p className="text-sm text-muted-foreground">CodeKaze AIR</p>
-            </Card>
-          </motion.div>
         </motion.div>
       </div>
     </section>

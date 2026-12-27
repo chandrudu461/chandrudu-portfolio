@@ -1,41 +1,59 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import { Card } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Github, ExternalLink, Award } from "lucide-react";
+import { Award, Github } from "lucide-react";
 
 const projects = [
   {
     title: "Project Tracking System",
-    subtitle: "Smart India Hackathon 2022 Winner",
-    description: "Developed a comprehensive Mobile and Web Application for monitoring online project progress in Higher Educational Institutions under various schemes and funding agencies. Led the team as Android Backend Developer to victory.",
-    technologies: ["Android Studio", "Google Firebase", "RazorPay API"],
-    github: "https://github.com/chandrudu/Project-Tracking-Application",
-    award: "SIH 2022 Winner",
-    color: "primary",
+    subtitle: "Smart India Hackathon 2022, National Winner (Best Android Application)",
+    context: "2022, second year of graduation, team of 6",
+    description:
+      "Main Android developer on the winning team. Built the entire Android application for monitoring funded higher-education projects, covering both front-end and back-end, with payments through the Razorpay API.",
+    technologies: ["Android Studio", "Google Firebase", "Razorpay API"],
+    award: true,
+    color: "text-primary",
+    border: "border-primary/20 hover:border-primary",
   },
   {
     title: "QuizUp",
-    subtitle: "Android Quiz Application",
-    description: "A sophisticated Android Quiz App created using Java and integrated with Google Firebase, enabling users to upload and participate in quizzes effortlessly. Led a team of 3 in developing this application as part of Academic Minor Project Curriculum.",
+    subtitle: "Real-time Android quiz platform",
+    context: "Final year, led a team of 3",
+    description:
+      "Led a team of 3 building a real-time quiz platform on Firebase, with live quiz uploads and participation.",
     technologies: ["Java", "Android Studio", "Firebase", "XML"],
-    github: "https://github.com/chandrudu/Quiz-Up",
-    color: "secondary",
+    award: false,
+    color: "text-secondary",
+    border: "border-secondary/20 hover:border-secondary",
+  },
+  {
+    title: "Expense Tracker",
+    subtitle: "Personal finance tracking app",
+    context: "Final year, built independently",
+    description:
+      "Independently built a personal-finance tracking application, exploring cross-platform front-end development and UI and UX design.",
+    technologies: ["Android", "UI/UX Design"],
+    award: false,
+    color: "text-accent",
+    border: "border-accent/20 hover:border-accent",
   },
   {
     title: "Object Detection System",
-    subtitle: "Machine Learning Project",
-    description: "Implemented a Robust Object Detection Model using the YOLO-v7 Algorithm during Machine Learning internship. Researched and applied cutting-edge ML techniques for accurate real-time object detection.",
-    technologies: ["Python", "YOLO-v7", "Machine Learning", "Computer Vision"],
-    color: "accent",
+    subtitle: "YOLOv7 research implementation",
+    context: "Dec 2022 to Jan 2023, ML internship at Invilogic",
+    description:
+      "Replicated the YOLOv7 object-detection research implementation so it could be integrated into company workflows.",
+    technologies: ["Python", "YOLOv7", "Machine Learning", "Computer Vision"],
+    award: false,
+    color: "text-primary",
+    border: "border-primary/20 hover:border-primary",
   },
 ];
 
 export default function Projects() {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, amount: 0.1 });
-  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
 
   return (
     <section id="projects" className="py-20 px-4 bg-card/20">
@@ -48,119 +66,65 @@ export default function Projects() {
         >
           <h2 className="text-4xl md:text-5xl font-bold text-center mb-4">
             <span className="bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent">
-              Featured Projects
+              Projects
             </span>
           </h2>
-          <div className="w-20 h-1 bg-gradient-to-r from-primary via-secondary to-accent mx-auto mb-12" />
+          <div className="w-20 h-1 bg-gradient-to-r from-primary via-secondary to-accent mx-auto mb-4" />
+          <p className="text-center text-muted-foreground max-w-2xl mx-auto mb-12">
+            Selected projects from hackathons, internships and my final year. My production
+            work at Edwisely is covered in the experience section above.
+          </p>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid md:grid-cols-2 gap-6">
             {projects.map((project, index) => (
               <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 30, rotateY: 0 }}
+                key={project.title}
+                initial={{ opacity: 0, y: 30 }}
                 animate={isInView ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
-                onHoverStart={() => setHoveredIndex(index)}
-                onHoverEnd={() => setHoveredIndex(null)}
-                whileHover={{ 
-                  scale: 1.05, 
-                  rotateX: 5, 
-                  rotateY: 5,
-                  transition: { duration: 0.3 }
-                }}
-                style={{
-                  transformStyle: "preserve-3d",
-                }}
+                whileHover={{ y: -4 }}
               >
                 <Card
-                  className={`p-6 h-full bg-card/50 backdrop-blur-sm border-${project.color}/20 hover:border-${project.color} transition-all duration-500 hover:shadow-[0_0_40px_rgba(0,217,255,0.5)] relative overflow-hidden group`}
+                  className={`p-6 h-full bg-card/50 backdrop-blur-sm ${project.border} transition-all duration-300 hover:shadow-[0_0_30px_rgba(0,217,255,0.3)] relative`}
                 >
-                  {project.award && (
-                    <motion.div 
-                      className="absolute top-4 right-4"
-                      animate={{
-                        rotate: [0, 10, -10, 0],
-                        scale: [1, 1.1, 1],
-                      }}
-                      transition={{
-                        duration: 2,
-                        repeat: Infinity,
-                        ease: "easeInOut",
-                      }}
-                    >
-                      <Award className="h-6 w-6 text-accent drop-shadow-[0_0_8px_rgba(0,217,255,0.8)]" />
-                    </motion.div>
-                  )}
-
-                  <h3 className={`text-2xl font-bold text-${project.color} mb-2`}>
-                    {project.title}
-                  </h3>
-                  <p className="text-sm text-muted-foreground mb-4">{project.subtitle}</p>
-                  <p className="text-foreground/80 mb-6 flex-grow">{project.description}</p>
-
-                  <div className="space-y-4">
-                    <div className="flex flex-wrap gap-2">
-                      {project.technologies.map((tech) => (
-                        <motion.span
-                          key={tech}
-                          className="px-2 py-1 text-xs rounded-full bg-muted/50 text-foreground border border-primary/30"
-                          whileHover={{ scale: 1.1 }}
-                          transition={{ duration: 0.2 }}
-                        >
-                          {tech}
-                        </motion.span>
-                      ))}
-                    </div>
-
-                    {project.github && (
-                      <div className="flex gap-2">
-                        <Button
-                          size="sm"
-                          variant="outline"
-                          className={`flex-1 border-${project.color} text-${project.color} hover:bg-${project.color} hover:text-${project.color}-foreground transition-all duration-300`}
-                          asChild
-                        >
-                          <a href={project.github} target="_blank" rel="noopener noreferrer">
-                            <Github className="mr-2 h-4 w-4" />
-                            Code
-                          </a>
-                        </Button>
-                        <Button
-                          size="sm"
-                          variant="outline"
-                          className={`flex-1 border-${project.color} text-${project.color} hover:bg-${project.color} hover:text-${project.color}-foreground transition-all duration-300`}
-                          asChild
-                        >
-                          <a href={project.github} target="_blank" rel="noopener noreferrer">
-                            <ExternalLink className="mr-2 h-4 w-4" />
-                            Demo
-                          </a>
-                        </Button>
-                      </div>
+                  <div className="flex items-start justify-between gap-4">
+                    <h3 className={`text-2xl font-bold ${project.color}`}>{project.title}</h3>
+                    {project.award && (
+                      <Award className="h-6 w-6 shrink-0 text-accent drop-shadow-[0_0_8px_rgba(0,217,255,0.8)]" />
                     )}
                   </div>
-
-                  {/* Animated gradient background on hover */}
-                  <motion.div 
-                    className="absolute inset-0 bg-gradient-to-br from-primary/10 via-secondary/10 to-accent/10 opacity-0 group-hover:opacity-100 -z-10"
-                    animate={hoveredIndex === index ? {
-                      background: [
-                        "linear-gradient(135deg, rgba(0,217,255,0.1) 0%, rgba(224,36,143,0.1) 100%)",
-                        "linear-gradient(225deg, rgba(224,36,143,0.1) 0%, rgba(159,67,255,0.1) 100%)",
-                        "linear-gradient(315deg, rgba(159,67,255,0.1) 0%, rgba(0,217,255,0.1) 100%)",
-                        "linear-gradient(135deg, rgba(0,217,255,0.1) 0%, rgba(224,36,143,0.1) 100%)",
-                      ]
-                    } : {}}
-                    transition={{
-                      duration: 3,
-                      repeat: Infinity,
-                      ease: "linear",
-                    }}
-                  />
+                  <p className="text-sm font-medium text-foreground/90 mt-1">{project.subtitle}</p>
+                  <p className="text-xs uppercase tracking-wide text-muted-foreground mt-1 mb-4">
+                    {project.context}
+                  </p>
+                  <p className="text-foreground/80 leading-relaxed mb-5">{project.description}</p>
+                  <div className="flex flex-wrap gap-2">
+                    {project.technologies.map((tech) => (
+                      <span
+                        key={tech}
+                        className="px-2.5 py-1 text-xs rounded-full bg-muted/50 text-foreground border border-primary/30"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
                 </Card>
               </motion.div>
             ))}
           </div>
+
+          <p className="text-center text-muted-foreground mt-10">
+            More code on{" "}
+            <a
+              href="https://github.com/chandrudu461"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-primary hover:underline inline-flex items-center gap-1.5 font-medium"
+            >
+              <Github className="h-4 w-4" />
+              github.com/chandrudu461
+            </a>
+          </p>
         </motion.div>
       </div>
     </section>
