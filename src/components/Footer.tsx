@@ -1,45 +1,32 @@
 import { Github, Linkedin, Code } from "lucide-react";
 
+const links = [
+  { label: "GitHub", href: "https://github.com/chandrudu461", icon: Github },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/chandrudu-bugude-509773210", icon: Linkedin },
+  { label: "LeetCode", href: "https://leetcode.com/u/chandrudu/", icon: Code },
+];
+
 export default function Footer() {
-  const currentYear = new Date().getFullYear();
-
+  const year = new Date().getFullYear();
   return (
-    <footer className="py-8 px-4 border-t border-border/50 bg-card/20 backdrop-blur-sm">
-      <div className="container mx-auto max-w-6xl">
-        <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-muted-foreground text-sm text-center md:text-left">
-            © {currentYear} Chandrudu Bugude. Full Stack Software Engineer, Hyderabad, India.
-          </p>
-
-          <div className="flex gap-4">
+    <footer className="border-t border-border">
+      <div className="mx-auto flex w-full max-w-[1100px] flex-col gap-4 px-5 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+        <p className="text-sm text-muted-foreground">
+          © {year} Chandrudu Bugude. Full Stack Software Engineer, Hyderabad, India.
+        </p>
+        <div className="flex gap-2">
+          {links.map((l) => (
             <a
-              href="https://github.com/chandrudu461"
+              key={l.label}
+              href={l.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-muted-foreground hover:text-secondary transition-colors"
-              aria-label="GitHub"
+              aria-label={l.label}
+              className="rounded-md border border-border bg-card p-2 text-muted-foreground transition-colors hover:border-primary hover:text-primary"
             >
-              <Github className="h-5 w-5" />
+              <l.icon className="h-5 w-5" aria-hidden="true" />
             </a>
-            <a
-              href="https://www.linkedin.com/in/chandrudu-bugude-509773210"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-muted-foreground hover:text-primary transition-colors"
-              aria-label="LinkedIn"
-            >
-              <Linkedin className="h-5 w-5" />
-            </a>
-            <a
-              href="https://leetcode.com/u/chandrudu/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-muted-foreground hover:text-accent transition-colors"
-              aria-label="LeetCode"
-            >
-              <Code className="h-5 w-5" />
-            </a>
-          </div>
+          ))}
         </div>
       </div>
     </footer>

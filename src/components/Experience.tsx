@@ -1,112 +1,108 @@
-import { motion } from "framer-motion";
-import { useInView } from "framer-motion";
-import { useRef } from "react";
-import { Card } from "@/components/ui/card";
-import { Briefcase, Calendar, MapPin } from "lucide-react";
+import type { ReactNode } from "react";
+import Section from "@/components/Section";
 
-const experiences = [
+type Role = {
+  role: string;
+  company: string;
+  period: string;
+  bullets: ReactNode[];
+};
+
+const roles: Role[] = [
   {
-    company: "Edwisely",
-    location: "Hyderabad",
     role: "Full Stack Developer",
+    company: "Edwisely, Hyderabad",
     period: "Dec 2023 to Present",
-    color: "text-primary",
-    border: "border-primary/20 hover:border-primary/50",
     bullets: [
-      "Performance engineering. Rebuilt 4 to 5 year old legacy report APIs that took 2 to 3 minutes via Lambda polling. Removed the polling architecture and applied database indexing, query optimization and Python processing optimization, cutting response time to 4 to 5 seconds, about 97% faster.",
-      "High-concurrency system design. Designed and built from scratch a system handling 2,000 to 3,000 users simultaneously at peak load, using Firebase for fast reads and writes and Redis for caching and state updates.",
-      "LLM integration. Built the back-end for a chat-based assessment system powered by OpenAI LLMs, including prompt design for guided interaction and automated evaluation of user responses.",
-      "Incremental calculation engine. For complex, interdependent academic calculations, built an engine that recalculates only what changes instead of recomputing everything, keeping API responses under 2 seconds for 1,000+ daily users across about 10 institutions.",
-      "Developer tooling. Dockerized the entire back-end development workflow, reducing environment setup from half a day to 10 to 15 minutes on any operating system.",
-      "Full-stack delivery and mentoring. Built React front-ends for production features, mentored junior developers, and led modules end to end in a 10 to 15 member Agile team.",
+      <>
+        <strong>Performance engineering.</strong> Rebuilt 4 to 5 year old legacy report APIs
+        that took <strong>2 to 3 minutes</strong> via Lambda polling. Removed the polling
+        architecture and applied database indexing, query optimization and Python
+        processing optimization, cutting response time to{" "}
+        <strong>4 to 5 seconds, about 97% faster</strong>.
+      </>,
+      <>
+        <strong>High-concurrency system design.</strong> Designed and built from scratch a
+        system handling <strong>2,000 to 3,000 users simultaneously</strong> at peak load,
+        using Firebase for fast reads and writes and Redis for caching and state updates.
+      </>,
+      <>
+        <strong>LLM integration.</strong> Built the back-end for a chat-based assessment
+        system powered by <strong>OpenAI LLMs</strong>, including prompt design for guided
+        interaction and automated evaluation of user responses.
+      </>,
+      <>
+        <strong>Incremental calculation engine.</strong> For complex, interdependent
+        academic calculations, built an engine that recalculates only what changes instead
+        of recomputing everything, keeping API responses{" "}
+        <strong>under 2 seconds</strong> for <strong>1,000+ daily users</strong> across
+        about 10 institutions.
+      </>,
+      <>
+        <strong>Developer tooling.</strong> Dockerized the entire back-end development
+        workflow, reducing environment setup from <strong>half a day</strong> to{" "}
+        <strong>10 to 15 minutes</strong> on any operating system.
+      </>,
+      <>
+        <strong>Full-stack delivery and mentoring.</strong> Built React front-ends for
+        production features, mentored junior developers, and led modules end to end in a{" "}
+        <strong>10 to 15 member</strong> Agile team.
+      </>,
     ],
   },
   {
-    company: "Suntek Corp Pvt. Ltd.",
-    location: "",
     role: "DSA Teaching Assistant Intern",
+    company: "Suntek Corp Pvt. Ltd.",
     period: "May 2023 to Nov 2023",
-    color: "text-secondary",
-    border: "border-secondary/20 hover:border-secondary/50",
     bullets: [
-      "Mentored 500+ students in Data Structures and Algorithms, explaining concepts, resolving doubts, and improving technical assessment content quality.",
+      <>
+        Mentored <strong>500+ students</strong> in Data Structures and Algorithms,
+        explaining concepts, resolving doubts, and improving technical assessment
+        content quality.
+      </>,
     ],
   },
   {
-    company: "Invilogic Software Pvt. Ltd.",
-    location: "Hyderabad",
     role: "ML Intern",
+    company: "Invilogic Software Pvt. Ltd., Hyderabad",
     period: "Dec 2022 to Jan 2023",
-    color: "text-accent",
-    border: "border-accent/20 hover:border-accent/50",
     bullets: [
-      "Replicated the YOLOv7 object-detection research implementation so it could be integrated into company workflows, and researched supervised and unsupervised learning, neural networks and computer vision.",
+      <>
+        Replicated the <strong>YOLOv7</strong> object-detection research implementation so
+        it could be integrated into company workflows, and researched supervised and
+        unsupervised learning, neural networks and computer vision.
+      </>,
     ],
   },
 ];
 
 export default function Experience() {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, amount: 0.1 });
-
   return (
-    <section id="experience" className="py-20 px-4">
-      <div className="container mx-auto max-w-6xl">
-        <motion.div
-          ref={ref}
-          initial={{ opacity: 0, y: 50 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-        >
-          <h2 className="text-4xl md:text-5xl font-bold text-center mb-4">
-            <span className="bg-gradient-to-r from-accent to-primary bg-clip-text text-transparent">
-              Professional Experience
-            </span>
-          </h2>
-          <div className="w-20 h-1 bg-gradient-to-r from-accent to-primary mx-auto mb-12" />
-
-          <div className="space-y-8">
-            {experiences.map((exp, index) => (
-              <motion.div
-                key={exp.company}
-                initial={{ opacity: 0, x: -50 }}
-                animate={isInView ? { opacity: 1, x: 0 } : {}}
-                transition={{ duration: 0.6, delay: index * 0.15 }}
-              >
-                <Card className={`p-6 bg-card/50 backdrop-blur-sm ${exp.border} transition-all duration-300 hover:shadow-[0_0_30px_rgba(0,217,255,0.2)]`}>
-                  <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-2">
-                    <div className="flex items-center gap-2 mb-2 md:mb-0">
-                      <Briefcase className={`h-5 w-5 ${exp.color}`} />
-                      <h3 className="text-xl font-bold text-foreground">{exp.role}</h3>
-                    </div>
-                    <div className="flex items-center gap-2 text-muted-foreground">
-                      <Calendar className="h-4 w-4" />
-                      <span className="text-sm">{exp.period}</span>
-                    </div>
-                  </div>
-                  <h4 className={`text-lg font-semibold ${exp.color} mb-4 flex items-center gap-2`}>
-                    {exp.company}
-                    {exp.location && (
-                      <span className="text-sm font-normal text-muted-foreground flex items-center gap-1">
-                        <MapPin className="h-3.5 w-3.5" />
-                        {exp.location}
-                      </span>
-                    )}
-                  </h4>
-                  <ul className="space-y-2.5">
-                    {exp.bullets.map((bullet) => (
-                      <li key={bullet.slice(0, 40)} className="flex gap-3 text-foreground/85 leading-relaxed">
-                        <span className={`mt-2.5 h-1.5 w-1.5 rounded-full shrink-0 bg-current ${exp.color}`} />
-                        <span>{bullet}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </Card>
-              </motion.div>
-            ))}
-          </div>
-        </motion.div>
+    <Section id="experience" label="Experience" title="Where I have worked">
+      <div className="space-y-0">
+        {roles.map((r) => (
+          <article
+            key={r.company}
+            className="grid gap-4 border-t border-border py-8 first:border-t-0 first:pt-0 md:grid-cols-[220px_1fr] md:gap-10"
+          >
+            <div>
+              <p className="text-sm font-medium text-muted-foreground">{r.period}</p>
+              <p className="mt-1 text-sm font-semibold text-primary">{r.company}</p>
+            </div>
+            <div>
+              <h3 className="text-xl font-bold tracking-tight text-foreground">{r.role}</h3>
+              <ul className="mt-4 space-y-3">
+                {r.bullets.map((b, i) => (
+                  <li key={i} className="flex gap-3 leading-relaxed text-foreground/85 [&_strong]:font-semibold [&_strong]:text-foreground">
+                    <span className="mt-[0.65rem] h-1.5 w-1.5 shrink-0 rounded-full bg-primary" aria-hidden="true" />
+                    <span>{b}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </article>
+        ))}
       </div>
-    </section>
+    </Section>
   );
 }

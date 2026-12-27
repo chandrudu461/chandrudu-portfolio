@@ -1,8 +1,10 @@
 import Navigation from "@/components/Navigation";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
-import Skills from "@/components/Skills";
 import Experience from "@/components/Experience";
+import SelectedSystems from "@/components/SelectedSystems";
+import HowIWork from "@/components/HowIWork";
+import Skills from "@/components/Skills";
 import Projects from "@/components/Projects";
 import Achievements from "@/components/Achievements";
 import DSAStats from "@/components/DSAStats";
@@ -11,13 +13,15 @@ import Footer from "@/components/Footer";
 
 export default function Index() {
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div id="top" className="min-h-screen bg-background text-foreground">
       <Navigation />
       <main>
         <Hero />
         <About />
-        <Skills />
         <Experience />
+        <SelectedSystems />
+        <HowIWork />
+        <Skills />
         <Projects />
         <Achievements />
         <DSAStats />
