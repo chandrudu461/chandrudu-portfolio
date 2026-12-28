@@ -33,6 +33,13 @@ const roles: Role[] = [
         <strong>under 2 seconds</strong>.
       </>,
       <>
+        <strong>Observability platform integration.</strong> Integrated{" "}
+        <strong>Datadog</strong> across internal services, including Real User Monitoring
+        (RUM), Application Performance Monitoring (APM), RUM to APM correlation, Database
+        Monitoring (DBM) and Product Analytics, enabling faster production issue resolution
+        and proactive detection of issues before they impact users.
+      </>,
+      <>
         <strong>Developer tooling.</strong> Dockerized the entire back-end development
         workflow, reducing environment setup from <strong>half a day</strong> to{" "}
         <strong>10 to 15 minutes</strong> on any operating system.
