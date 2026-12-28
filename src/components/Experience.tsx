@@ -15,10 +15,7 @@ const roles: Role[] = [
     period: "Dec 2023 to Present",
     bullets: [
       <>
-        <strong>Performance engineering.</strong> Rebuilt 4 to 5 year old legacy report APIs
-        that took <strong>2 to 3 minutes</strong> via Lambda polling. Removed the polling
-        architecture and applied database indexing, query optimization and Python
-        processing optimization, cutting response time to{" "}
+        <strong>Performance engineering.</strong> Rebuilt legacy APIs that took <strong>2 to 3 minutes</strong>, applying database indexing, query optimization and Python processing optimization, cutting response time to{" "}
         <strong>4 to 5 seconds, about 97% faster</strong>.
       </>,
       <>
@@ -27,16 +24,13 @@ const roles: Role[] = [
         using Firebase for fast reads and writes and Redis for caching and state updates.
       </>,
       <>
-        <strong>LLM integration.</strong> Built the back-end for a chat-based assessment
-        system powered by <strong>OpenAI LLMs</strong>, including prompt design for guided
+        <strong>LLM integration.</strong> Built the back-end for an LLM-powered conversational
+        system using <strong>OpenAI LLMs</strong>, including prompt design for guided
         interaction and automated evaluation of user responses.
       </>,
       <>
-        <strong>Incremental calculation engine.</strong> For complex, interdependent
-        academic calculations, built an engine that recalculates only what changes instead
-        of recomputing everything, keeping API responses{" "}
-        <strong>under 2 seconds</strong> for <strong>1,000+ daily users</strong> across
-        about 10 institutions.
+        <strong>Incremental calculation engine.</strong> Built an incremental computation engine for complex interdependent calculations that recalculates only what changes instead of recomputing everything, keeping API responses{" "}
+        <strong>under 2 seconds</strong>.
       </>,
       <>
         <strong>Developer tooling.</strong> Dockerized the entire back-end development

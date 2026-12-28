@@ -7,14 +7,14 @@ export default function About() {
         <p>
           I am a <strong className="font-semibold text-foreground">Full Stack Developer at Edwisely</strong> in
           Hyderabad, building production systems since December 2023 for a platform serving
-          70,000 to 80,000 users. My core stack is Python with Flask and FastAPI, React,
+          tens of thousands of users. My core stack is Python with Flask and FastAPI, React,
           MySQL, Redis, Firebase, Docker and AWS.
         </p>
         <p>
           The work I enjoy most sits at the hard end of product engineering. I designed a
           high-concurrency system that handles{" "}
           <strong className="font-semibold text-foreground">2,000 to 3,000 simultaneous users</strong> at
-          peak load, built the back-end for a chat-based assessment system powered by{" "}
+          peak load, built the back-end for an LLM-powered conversational system using{" "}
           <strong className="font-semibold text-foreground">OpenAI LLMs</strong>, and rewrote legacy APIs
           that took 2 to 3 minutes so they now respond in 4 to 5 seconds.
         </p>

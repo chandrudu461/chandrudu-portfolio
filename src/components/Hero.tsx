@@ -3,7 +3,7 @@ import avatar from "@/assets/avatar.jpg";
 
 const proof = [
   { value: "3 years", label: "Production experience" },
-  { value: "70,000+", label: "Platform users" },
+  { value: "10,000s", label: "Platform users" },
   { value: "97% faster", label: "Legacy APIs rewritten" },
   { value: "2,000+", label: "Concurrent users handled" },
 ];
@@ -37,7 +37,7 @@ export default function Hero() {
         </p>
         <p className="mx-auto mt-6 max-w-[640px] text-[17px] leading-relaxed text-foreground/80">
           Three years building production systems at Edwisely for a platform serving
-          70,000 to 80,000 users. I design high-concurrency back-ends, integrate OpenAI
+          tens of thousands of users. I design high-concurrency back-ends, integrate OpenAI
           LLMs into real products, and make slow systems fast. National winner of
           Smart India Hackathon 2022.
         </p>
